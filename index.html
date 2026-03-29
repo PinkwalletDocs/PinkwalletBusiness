@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Pinkwallet — 企业账户开通</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top-bar">
+        <div class="wallet-corner">
+          <div id="walletHud" class="wallet-hud is-hidden" aria-live="polite">
+            <div class="wallet-hud__head">
+              <span class="wallet-hud__pulse" aria-hidden="true"></span>
+              <span class="wallet-hud__badge">已连接</span>
+            </div>
+            <p class="wallet-hud__addr" id="hudAddr" title=""></p>
+            <div class="wallet-hud__stats">
+              <div class="wallet-hud__stat">
+                <span class="wallet-hud__stat-label">网络</span>
+                <span class="wallet-hud__stat-value" id="hudChain"></span>
+              </div>
+              <div class="wallet-hud__stat">
+                <span class="wallet-hud__stat-label">USDC · Arbitrum</span>
+                <span class="wallet-hud__stat-value wallet-hud__stat-num" id="hudUsdc"></span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-wallet" id="btnWallet">
+            连接钱包
+          </button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="logo-wrap" aria-hidden="true">P</div>
+        <h1>Welcome to Pinkwallet</h1>
+        <p class="tagline">
+          Global Settlement · International Banking · Market Access
+        </p>
+      </section>
+
+      <section class="benefits">
+        <h2 class="benefits__title">开通企业账户的 4 个好处</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>跨境收款更统一</h3>
+            <p>同一账户管理多地区收款，减少分散对账与多平台切换成本。</p>
+            <div class="emoji" aria-hidden="true">🌍</div>
+          </article>
+          <article class="card">
+            <h3>跨境转账更优惠</h3>
+            <p>相较传统跨境电汇，整体成本更可控，适合日常小额高频结算。</p>
+            <div class="emoji" aria-hidden="true">🧾</div>
+          </article>
+          <article class="card">
+            <h3>开通过程更高效</h3>
+            <p>资料提交后进入审核，通常约 0.5 个工作日完成结果反馈。</p>
+            <div class="emoji" aria-hidden="true">⏱️</div>
+          </article>
+          <article class="card">
+            <h3>财务协作更清楚</h3>
+            <p>固定开通费 + 明确链上记录，便于内部留档、复核与审计。</p>
+            <div class="emoji" aria-hidden="true">📊</div>
+          </article>
+        </div>
+      </section>
+
+      <div class="cta-row">
+        <button type="button" class="btn-primary" id="btnOpenCorp">
+          开通企业账户
+        </button>
+      </div>
+
+      <section class="pay-panel" id="payPanel" aria-live="polite">
+        <h2>支付开通费用</h2>
+        <div class="pay-summary">
+          <div class="pay-summary__row">
+            <span class="pay-summary__label">已选地区</span>
+            <strong id="selectedCountryLabel">—</strong>
+          </div>
+          <div class="pay-summary__row">
+            <span class="pay-summary__label">网络 / 代币</span>
+            <strong>Arbitrum One · USDC</strong>
+          </div>
+          <p class="pay-summary__desc">
+            点击下方按钮后由本页自动发起 USDC 转账，你仅需在钱包确认交易即可。
+          </p>
+        </div>
+        <p class="pay-fee-note">
+          开通费用为固定金额且一次性收取。链上支付成功后进入审核，预计
+          <strong>0.5 个工作日</strong>完成。
+        </p>
+        <div class="pay-amount-block">
+          <span class="pay-amount-block__label">应付金额</span>
+          <div class="pay-amount-block__box">
+            <div class="pay-amount-block__amount-wrap">
+              <span class="pay-amount-block__value" id="payAmountDisplay">150</span>
+              <span class="pay-amount-block__unit">USDC</span>
+            </div>
+            <span class="pay-amount-block__tag">不可修改</span>
+          </div>
+        </div>
+        <div class="pay-actions">
+          <button type="button" class="btn-pay" id="btnPay">
+            确认链上支付
+          </button>
+        </div>
+        <div class="tx-status" id="txStatus"></div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="主导航">
+        <span class="active" title="首页">⌂</span>
+        <span title="扫一扫">◎</span>
+        <span title="银行">▣</span>
+        <span title="行情">▤</span>
+        <span title="资产">◉</span>
+      </nav>
+    </div>
+
+    <div class="modal-backdrop" id="countryModal" role="dialog" aria-modal="true">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>选择国家 / 地区</h2>
+          <p>共 250 项，按名称拼音排序。可搜索中文、拼音或 ISO 代码。</p>
+        </div>
+        <div class="modal-search">
+          <input
+            type="search"
+            id="countrySearch"
+            placeholder="搜索，如：美国、meiguo、US"
+            autocomplete="off"
+          />
+        </div>
+        <div class="country-list" id="countryList"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
